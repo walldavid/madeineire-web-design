@@ -423,7 +423,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
