@@ -738,6 +738,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wordmark-footer { color: var(--paper); }
 .wordmark-footer .wordmark-accent { color: #A9D8BE; }
 
+.footer .btn-ghost {
+  border-color: rgba(251,247,239,0.3);
+  color: var(--paper);
+}
+.footer .btn-ghost:hover { border-color: var(--paper); }
+
 .footer-tagline {
   color: rgba(251,247,239,0.65);
   font-size: 0.88rem;
