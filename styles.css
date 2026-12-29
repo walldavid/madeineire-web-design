@@ -96,13 +96,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    ========================================================================== */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -767,13 +772,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .testimonial-grid { grid-template-columns: 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
   .contact-inner { grid-template-columns: 1fr; gap: 44px; }
-}
-
-@media (max-width: 720px) {
-  .nav-toggle { display: flex; }
-  .nav-links {
-    position: fixed;
-    inset: 68px 16px auto 16px;
+  .nav:not(.enhanced) { position: static; }
+  .nav:not(.enhanced) .nav-inner,
+  .nav:not(.enhanced) .nav-links { flex-wrap: wrap; gap: 12px; }
+  .enhanced .nav-toggle { display: flex; }
+  .enhanced .nav-links {
+    position: absolute;
+    inset: 100% 16px auto;
+    max-height: calc(100vh - 100% - 8px);
+    max-height: calc(100dvh - 100% - 8px);
+    overflow-y: auto;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -783,16 +791,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     padding: 20px 24px;
     gap: 16px;
     transform: translateY(-12px);
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transition: transform 0.25s ease, opacity 0.25s ease;
   }
-  .nav-links.open {
+  .enhanced .nav-links.open {
+    visibility: visible;
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
   }
   .nav-cta { align-self: stretch; text-align: center; }
+}
+
+@media (max-width: 720px) {
   .wordmark-sub { display: none; }
   .work-grid { grid-template-columns: 1fr; }
   .hero { padding: 84px 0 100px; }

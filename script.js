@@ -16,16 +16,33 @@
   // Mobile nav toggle
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
+  function setMenuOpen(open) {
+    links.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
   toggle.addEventListener("click", function () {
-    var isOpen = links.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    setMenuOpen(!links.classList.contains("open"));
   });
-  links.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      links.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
+  document.addEventListener("click", function (event) {
+    if (!links.classList.contains("open") || toggle.contains(event.target)) return;
+    if (!links.contains(event.target) || event.target.closest("a")) {
+      setMenuOpen(false);
+    }
   });
+  document.addEventListener("focusin", function (event) {
+    if (!nav.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && links.classList.contains("open")) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+  var mobile = window.matchMedia("(max-width: 900px)");
+  if (mobile.addEventListener) {
+    mobile.addEventListener("change", function () { setMenuOpen(false); });
+  }
+  nav.classList.add("enhanced");
 
   // Scroll-reveal animations
   var revealEls = document.querySelectorAll(".reveal");
@@ -34,7 +51,7 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.classList.remove("reveal-pending");
             observer.unobserve(entry.target);
           }
         });
@@ -43,10 +60,7 @@
     );
     revealEls.forEach(function (el) {
       observer.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) {
-      el.classList.add("is-visible");
+      el.classList.add("reveal-pending");
     });
   }
 
